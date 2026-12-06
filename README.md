@@ -350,14 +350,14 @@ berdasarkan riwayat `git commit` pada
 [`0209_API_SewaTenda`](https://github.com/anzein-zayn/0209_API_SewaTenda) (API), mulai dari
 **pertemuan 9 (12 November 2026) hingga pertemuan 16 (29 Desember 2026)** sesuai pedoman Bagian C.
 
-### 📅 Pertemuan 9 (12 – 18 Nov 2026)
+### 📅 Pertemuan 9 (12 – 18 Nov 2026) — Pembuatan SRS
 
-⏳ Belum ada commit — tahap persiapan dan penentuan topik proyek.
+- **Analisis kebutuhan & penyusunan SRS (tahap awal)**: Penentuan domain penyewaan perlengkapan pendakian, identifikasi aktor dan use case, perumusan requirement fungsional serta nonfungsional, dan penyusunan struktur dokumen sesuai template SRS. ⏳ Belum di-commit ke GitHub.
 
-### 📅 Pertemuan 10 (19 – 25 Nov 2026) — `0209_SewaTenda`
+### 📅 Pertemuan 10 (19 – 25 Nov 2026) — Pembuatan SRS — `0209_SewaTenda`
 
-- **Inisialisasi Repositori & Struktur Dokumen** (`b5de66b`, `1a0555e`, `73e318b`, `ac59927`, `eace811`): Initial commit, pembuatan dan penghapusan folder `docs/`, unggah berkas SRS PDF awal, serta penambahan struktur dasar proyek.
-- **Penyusunan Deskripsi & Dokumen Proyek** (`e00d09c`, `c4354b8`, `2003bae`, `e0dbba7`): Penambahan deskripsi, daftar fitur, arsitektur, dan petunjuk instalasi; perbaikan penamaan berkas menjadi `SRS_SewaTenda_20240140209.pdf`.
+- **Inisialisasi Repositori & Unggah SRS** (`b5de66b`, `1a0555e`, `73e318b`, `ac59927`, `eace811`): Initial commit, pembuatan dan penghapusan folder `docs/`, serta unggah berkas SRS PDF awal.
+- **Penyelesaian SRS & Dokumen Proyek** (`e00d09c`, `c4354b8`, `2003bae`, `e0dbba7`): Penambahan deskripsi, daftar fitur, arsitektur, dan petunjuk instalasi; perbaikan penamaan berkas menjadi `SRS_SewaTenda_20240140209.pdf`.
 
 ### 📅 Pertemuan 11 (26 Nov – 2 Des 2026) — `0209_SewaTenda`
 
