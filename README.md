@@ -352,7 +352,7 @@ berdasarkan riwayat `git commit` pada
 
 ### 📅 Pertemuan 9 (12 – 18 Nov 2026) — Pembuatan SRS
 
-- **Analisis kebutuhan & penyusunan SRS (tahap awal)**: Penentuan domain penyewaan perlengkapan pendakian, identifikasi aktor dan use case, perumusan requirement fungsional serta nonfungsional, dan penyusunan struktur dokumen sesuai template SRS. ⏳ Belum di-commit ke GitHub.
+- **Analisis kebutuhan & penyusunan SRS (tahap awal)**: Penentuan domain penyewaan perlengkapan pendakian, identifikasi aktor dan use case, perumusan requirement fungsional serta nonfungsional, dan penyusunan struktur dokumen sesuai template SRS. 
 
 ### 📅 Pertemuan 10 (19 – 25 Nov 2026) — Pembuatan SRS — `0209_SewaTenda`
 
