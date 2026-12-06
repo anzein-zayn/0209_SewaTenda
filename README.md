@@ -333,9 +333,10 @@ Nyalakan Apache & MySQL lewat XAMPP Control Panel, lalu uji:
 
 1. Buka folder `app/` di Android Studio
 2. Sesuaikan base URL pada `app/build.gradle.kts`:
-   - Emulator → `http://10.0.2.2:3000/`
-   - Perangkat fisik → `http://<IP-LAN-komputer>:3000/`
-3. Lakukan sinkronisasi Gradle, lalu tekan **Run** ▶️
+   - Emulator → `http://10.0.2.2/0209_API_SewaTenda/v1/`
+   - Perangkat fisik → `http://<IP-LAN-komputer>/0209_API_SewaTenda/v1/`
+3. Sesuaikan port Apache bila tidak memakai 80 (di mesin ini: `1913`).
+4. Lakukan sinkronisasi Gradle, lalu tekan **Run** ▶️
 4. Login menggunakan akun awal dari `schema.sql`
    (default: `admin@sewatenda.id` / `admin123`)
 
@@ -422,11 +423,11 @@ Unit Alat & Stok, Pelanggan, Transaksi Penyewaan, Pengembalian & Denda, Profil,
 
 ### 🖥️ Repositori API — [`0209_API_SewaTenda`](https://github.com/anzein-zayn/0209_API_SewaTenda)
 
-- [ ] Skema MySQL 5 tabel + data awal
-- [ ] Autentikasi JWT (access + refresh token)
-- [ ] CRUDS Kategori Alat, Unit Alat, Pelanggan
-- [ ] CRUDS Transaksi Penyewaan dan Pengembalian/Denda
-- [ ] Endpoint dasbor dan laporan
+- [x] Skema MySQL 7 tabel + data awal
+- [x] Autentikasi JWT (access + refresh token)
+- [x] CRUDS Kategori Alat, Unit Alat, Pelanggan
+- [x] CRUDS Transaksi Penyewaan dan Pengembalian/Denda
+- [x] Endpoint dasbor dan laporan
 
 ### 📱 Repositori Mobile — [`0209_SewaTenda`](https://github.com/anzein-zayn/0209_SewaTenda)
 
