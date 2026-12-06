@@ -8,7 +8,7 @@
 [![Arsitektur](https://img.shields.io/badge/Arsitektur-MVVM-2F6B4F)](#)
 [![SRS](https://img.shields.io/badge/SRS-v1.7-8B5E3C)](docs/SRS_SewaTenda_20240140209.pdf)
 [![API](https://img.shields.io/badge/API-0209__API__SewaTenda-777BB4?logo=php&logoColor=white)](https://github.com/anzein-zayn/0209_API_SewaTenda)
-[![Status](https://img.shields.io/badge/Status-Dalam%20Pengembangan-B26B00)](#-log-progres-mingguan)
+[![Status](https://img.shields.io/badge/Status-Dalam%20Pengembangan-B26B00)](#-progress-mingguan-weekly-progress)
 
 ---
 
