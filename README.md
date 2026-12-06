@@ -348,50 +348,51 @@ Berikut adalah linimasa pengembangan proyek **SewaTenda** yang direkonstruksi se
 berdasarkan riwayat `git commit` pada
 [`0209_SewaTenda`](https://github.com/anzein-zayn/0209_SewaTenda) (Mobile) dan
 [`0209_API_SewaTenda`](https://github.com/anzein-zayn/0209_API_SewaTenda) (API), mulai dari
-**pertemuan 9 hingga pertemuan 16** sesuai pedoman Bagian C.
+**pertemuan 9 (12 November 2026) hingga pertemuan 16 (29 Desember 2026)** sesuai pedoman Bagian C.
 
-### 📅 Pertemuan 9 (17 – 23 Nov 2026) — `0209_SewaTenda`
+### 📅 Pertemuan 9 (12 – 18 Nov 2026)
+
+⏳ Belum ada commit — tahap persiapan dan penentuan topik proyek.
+
+### 📅 Pertemuan 10 (19 – 25 Nov 2026) — `0209_SewaTenda`
 
 - **Inisialisasi Repositori & Struktur Dokumen** (`b5de66b`, `1a0555e`, `73e318b`, `ac59927`, `eace811`): Initial commit, pembuatan dan penghapusan folder `docs/`, unggah berkas SRS PDF awal, serta penambahan struktur dasar proyek.
 - **Penyusunan Deskripsi & Dokumen Proyek** (`e00d09c`, `c4354b8`, `2003bae`, `e0dbba7`): Penambahan deskripsi, daftar fitur, arsitektur, dan petunjuk instalasi; perbaikan penamaan berkas menjadi `SRS_SewaTenda_20240140209.pdf`.
 
-### 📅 Pertemuan 10 (24 – 30 Nov 2026) — `0209_SewaTenda`
+### 📅 Pertemuan 11 (26 Nov – 2 Des 2026) — `0209_SewaTenda`
 
 - **Mockup Antarmuka 17 Layar** (`a90b851`): Unggah hasil desain 10 layar utama dan 7 layar CRUDS/detail ke dalam `docs/` (`UI_Preview.png`, `UI_Preview_CRUDS.png`).
 - **Revisi SRS v1.6** (`ac37436`): Pembaruan README dan dokumen SRS menjadi versi 1.6 — penambahan activity diagram CRUDS pada Appendix B.5–B.9 (29 halaman, 7 gambar).
-- **Pemecahan Repositori** (`ac37436`, dilanjutkan 27 Nov): Pemisahan kode menjadi **`0209_SewaTenda`** (Mobile: Android + dokumen) dan **`0209_API_SewaTenda`** (API: PHP + MySQL).
+- **Pemecahan Repositori** (27 Nov): Pemisahan kode menjadi **`0209_SewaTenda`** (Mobile: Android + dokumen) dan **`0209_API_SewaTenda`** (API: PHP + MySQL).
+- **Penyesuaian isi SRS**: Access Token unlimited, Refresh Token dicabut saat logout, dan ketentuan dua repositori.
 
-### 📅 Pertemuan 11 (1 – 7 Des 2026) — `0209_API_SewaTenda`
+### 📅 Pertemuan 12 (3 – 9 Des 2026) — `0209_API_SewaTenda`
 
 - **Fondasi REST API PHP** (`c85342a`, `055d070`, `3a3bed8`, `d740043`, `8ba0d5b`, `5032f1e`, `c8632df`, `ead374d`): README, skema MySQL 7 tabel, status `terlambat`, koneksi mysqli, tarif denda 20%, helper JSON/CORS/JWT/prepared statement, dan endpoint health.
 - **Autentikasi JWT** (`fca5991`, `d5c403d`, `c3802a4`, `ec1fefe`, `e232d0b`, `a6283ac`, `7894859`): registrasi (password minimal 8 karakter, role admin), login access unlimited, refresh token, logout pencabutan token, dan profil pengguna.
-- **Revisi SRS v1.7**: sinkronisasi Appendix D dengan implementasi API — tarif denda 20% dan ISS-02 resolved.
-
-### 📅 Pertemuan 12 (8 – 14 Des 2026) — `0209_API_SewaTenda`
-
 - **Lima modul CRUDS** (`082c5c4`, `7daae70`, `7104417`, `890cb61`, `5f9ccea`, `61fce41`, `239af3e`, `6df2185`, `883d7c8`, `6786650`, `07d553d`): kategori, unit alat + stok, pelanggan + riwayat, transaksi + struk PDF, pengembalian + denda; pencarian `?q=` dan guard hapus referensial.
 - **Dashboard, laporan, dan routing** (`c4932f3`, `80d6a03`, `287e33c`, `33fecf9`): ringkasan statistik, laporan json/pdf/xlsx, rewrite REST `/v1`, dan sinkronisasi README.
-- Repo API mencapai **30 commit bertahap** dengan pesan Bahasa Indonesia. ✅
+- **Revisi SRS v1.7**: tarif denda 20% ditetapkan dan ISS-02 resolved. Repo API mencapai **30 commit bertahap** dengan pesan Bahasa Indonesia. ✅
 
-### 📅 Pertemuan 13 (15 – 21 Des 2026) — `0209_SewaTenda`
+### 📅 Pertemuan 13 (10 – 16 Des 2026) — `0209_SewaTenda`
 
 ⏳ Rencana: kerangka aplikasi Android (tema hijau–coklat, Navigation Compose, Retrofit, AuthInterceptor), login, dan dasbor.
 
-### 📅 Pertemuan 14 (22 – 28 Des 2026) — `0209_SewaTenda`
+### 📅 Pertemuan 14 (17 – 23 Des 2026) — `0209_SewaTenda`
 
 ⏳ Rencana: 5 modul CRUDS (daftar, form, pencarian, dan hapus) pada aplikasi Android.
 
-### 📅 Pertemuan 15 (29 Des 2026 – 4 Jan 2027) — `0209_SewaTenda`
+### 📅 Pertemuan 15 (24 – 28 Des 2026) — `0209_SewaTenda`
 
 ⏳ Rencana: penyimpanan berkas struk PDF, validasi form, penanganan kondisi galat dan data kosong.
 
-### 📅 Pertemuan 16 (5 – 11 Jan 2027) — `0209_SewaTenda` + `0209_API_SewaTenda`
+### 📅 Pertemuan 16 (29 Des 2026) — `0209_SewaTenda` + `0209_API_SewaTenda`
 
 ⏳ Rencana: pengujian menyeluruh, perbaikan bug, persiapan demo dan presentasi akhir.
 
 > **Keterangan:** ✅ selesai · ⏳ belum dimulai. Hash commit di atas adalah hash asli
-> (7 karakter pertama) dari riwayat masing-masing repositori. Target tanggal dapat
-> disesuaikan dengan jadwal presentasi.
+> (7 karakter pertama) dari riwayat masing-masing repositori. Jadwal pertemuan 9 dimulai
+> 12 November 2026 dan pertemuan 16 berakhir 29 Desember 2026.
 
 ---
 
