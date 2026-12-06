@@ -7,7 +7,7 @@
 [![Antarmuka](https://img.shields.io/badge/Antarmuka-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)](#)
 [![Arsitektur](https://img.shields.io/badge/Arsitektur-MVVM-2F6B4F)](#)
 [![SRS](https://img.shields.io/badge/SRS-v1.7-8B5E3C)](docs/SRS_SewaTenda_20240140209.pdf)
-[![API](https://img.shields.io/badge/API-0209__API__SewaTenda-339933?logo=nodedotjs&logoColor=white)](https://github.com/anzein-zayn/0209_API_SewaTenda)
+[![API](https://img.shields.io/badge/API-0209__API__SewaTenda-777BB4?logo=php&logoColor=white)](https://github.com/anzein-zayn/0209_API_SewaTenda)
 [![Status](https://img.shields.io/badge/Status-Dalam%20Pengembangan-B26B00)](#-log-progres-mingguan)
 
 ---
@@ -94,7 +94,7 @@ flowchart LR
     end
 
     subgraph Peladen["🖥️ Backend — 0209_API_SewaTenda"]
-        EX["REST API Express"]
+        EX["REST API PHP"]
         DB[("MySQL")]
         EX --> DB
     end
@@ -142,7 +142,7 @@ Antarmuka (Compose) → ViewModel (StateFlow<UiState>) → Repositori → Retrof
 
 | Komponen | Teknologi |
 |----------|-----------|
-| Runtime | Node.js + Express |
+| Runtime | PHP 8.2 (XAMPP) |
 | Basis data | MySQL |
 | Autentikasi | JWT (access + refresh token) |
 | Format data | REST + JSON |
@@ -219,13 +219,13 @@ Kontrak lengkap (contoh permintaan/respons, kode status, dan pemetaan requiremen
 
 | Grup | Endpoint | Keterangan |
 |------|----------|------------|
-| **Autentikasi** | `POST /api/auth/register`<br/>`POST /api/auth/login`<br/>`POST /api/auth/refresh`<br/>`POST /api/auth/logout` | Registrasi, login, perpanjang token, logout |
+| **Autentikasi** | `POST /v1/auth/register`<br/>`POST /v1/auth/login`<br/>`POST /v1/auth/refresh`<br/>`POST /v1/auth/logout` | Registrasi, login, perpanjang token, logout |
 | **Kategori** | `GET/POST /v1/kategori`<br/>`GET/PUT/DELETE /v1/kategori/{id}` | CRUDS kategori alat (`?q=` untuk pencarian) |
 | **Unit Alat** | `GET/POST /v1/unit-alat`<br/>`GET/PUT/DELETE /v1/unit-alat/{id}`<br/>`PATCH /v1/unit-alat/{id}/stok` | CRUDS unit dan stok (`?q=`, `?kategori_id=`, `?kondisi=`) |
 | **Pelanggan** | `GET/POST /v1/pelanggan`<br/>`GET/PUT/DELETE /v1/pelanggan/{id}`<br/>`GET /v1/pelanggan/{id}/transaksi` | CRUDS pelanggan (`?q=`) |
 | **Transaksi** | `GET/POST /v1/transaksi`<br/>`GET/PUT/DELETE /v1/transaksi/{id}`<br/>`PATCH /v1/transaksi/{id}/status`, `GET .../struk` | CRUDS transaksi (`?q=`, `?status=`, `?from=&to=`) |
-| **Pengembalian** | `GET/POST /api/pengembalian`<br/>`GET/PUT/DELETE /api/pengembalian/:id` | CRUDS pengembalian dan denda |
-| **Dasbor** | `GET /api/dashboard` | Ringkasan statistik |
+| **Pengembalian** | `GET/POST /v1/pengembalian`<br/>`GET/PUT/DELETE /v1/pengembalian/{id}`<br/>`PATCH /v1/pengembalian/{id}/denda` | CRUDS pengembalian dan denda |
+| **Dasbor** | `GET /v1/dashboard/summary` | Ringkasan statistik |
 | **Laporan** | `GET /v1/laporan/transaksi?from=&to=`<br/>`GET /v1/laporan/pengembalian` | Rekap per periode |
 
 **Konvensi:** seluruh endpoint (kecuali autentikasi) memerlukan header
@@ -242,7 +242,7 @@ Proyek SewaTenda terdiri atas **dua repositori GitHub terpisah**:
 | Repositori | Isi | Alamat |
 |---|---|---|
 | 📱 **Mobile** | Aplikasi Android (Jetpack Compose), dokumen SRS, dan mockup | [`0209_SewaTenda`](https://github.com/anzein-zayn/0209_SewaTenda) |
-| 🖥️ **API** | REST API backend (Node.js + Express + MySQL) | [`0209_API_SewaTenda`](https://github.com/anzein-zayn/0209_API_SewaTenda) |
+| 🖥️ **API** | REST API backend (PHP 8.2 + MySQL) | [`0209_API_SewaTenda`](https://github.com/anzein-zayn/0209_API_SewaTenda) |
 
 ### 📱 Repositori Mobile — `0209_SewaTenda`
 
@@ -275,15 +275,26 @@ Proyek SewaTenda terdiri atas **dua repositori GitHub terpisah**:
 ````
 0209_API_SewaTenda/
 ├── README.md
-├── src/
-│   ├── routes/                          # auth, kategori, unit, pelanggan, ...
-│   ├── controllers/                     # Logika tiap endpoint
-│   ├── models/                          # Query MySQL
-│   └── middlewares/                     # verifyToken, errorHandler
+├── koneks.php                           # koneksi mysqli + kunci JWT + tarif denda
+├── helpers.php                          # CORS, JSON, JWT, prepared statement
 ├── sql/
-│   └── schema.sql                       # 5 tabel + relasi + data awal
-├── .env.example                         # Contoh konfigurasi
-└── package.json
+│   └── schema.sql                       # 7 tabel + relasi + data awal
+└── v1/
+    ├── .htaccess                        # rewrite REST /v1
+    ├── health.php
+    ├── kategori.php
+    ├── unit-alat.php
+    ├── unit-alat-stok.php
+    ├── pelanggan.php
+    ├── pelanggan-transaksi.php
+    ├── transaksi.php
+    ├── transaksi-status.php
+    ├── transaksi-struk.php
+    ├── pengembalian.php
+    ├── pengembalian-denda.php
+    ├── dashboard.php
+    ├── laporan.php
+    └── auth/                            # register, login, refresh, logout, me
 ````
 
 ---
@@ -293,7 +304,7 @@ Proyek SewaTenda terdiri atas **dua repositori GitHub terpisah**:
 ### Prasyarat
 
 - **Android Studio** Ladybug atau lebih baru (JDK 17)
-- **Node.js** 18+ dan **MySQL** 8+
+- **XAMPP** (PHP 8.2 + Apache) dan **MySQL/MariaDB** 8+
 - Perangkat atau emulator Android dengan API 26+
 
 ### 1️⃣ Backend dan Basis Data
@@ -301,23 +312,22 @@ Proyek SewaTenda terdiri atas **dua repositori GitHub terpisah**:
 Backend berada di **repositori terpisah**:
 [`0209_API_SewaTenda`](https://github.com/anzein-zayn/0209_API_SewaTenda)
 
-```bash
+```powershell
 # Mengambil repositori API
 git clone https://github.com/anzein-zayn/0209_API_SewaTenda.git
 cd 0209_API_SewaTenda
 
-# Membuat basis data dan mengimpor skema
-mysql -u root -p < sql/schema.sql
+# Salin ke htdocs XAMPP
+copy-item -Recurse -Force . D:\xampp\htdocs\0209_API_SewaTenda
 
-# Menyiapkan konfigurasi
-cp .env.example .env        # sesuaikan DB_HOST, DB_USER, DB_PASS, JWT_SECRET
-
-# Memasang dependensi dan menjalankan
-npm install
-npm run dev                 # default: http://localhost:3000
+# Impor basis data
+& 'D:\xampp\mysql\bin\mysql.exe' -u root -e "CREATE DATABASE IF NOT EXISTS sewatenda;"
+Get-Content sql\schema.sql -Raw |
+  & 'D:\xampp\mysql\bin\mysql.exe' -u root
 ```
 
-Uji cepat: `GET http://localhost:3000/api/health` → `{ "success": true }`
+Nyalakan Apache & MySQL lewat XAMPP Control Panel, lalu uji:
+`GET http://localhost/0209_API_SewaTenda/v1/health` → `{ "success": true }`
 
 ### 2️⃣ Aplikasi Android
 
@@ -344,8 +354,115 @@ berdasarkan riwayat `git commit` pada
 - **Inisialisasi Repositori & Struktur Dokumen** (`b5de66b`, `1a0555e`, `73e318b`, `ac59927`, `eace811`): Initial commit, pembuatan dan penghapusan folder `docs/`, unggah berkas SRS PDF awal, serta penambahan struktur dasar proyek.
 - **Penyusunan Deskripsi & Dokumen Proyek** (`e00d09c`, `c4354b8`, `2003bae`, `e0dbba7`): Penambahan deskripsi, daftar fitur, arsitektur, dan petunjuk instalasi; perbaikan penamaan berkas menjadi `SRS_SewaTenda_20240140209.pdf`.
 
-### 📅 Pertemuan 10 (24 – 30 Nov 2026) — `0209_SewaTenda` + `0209_API_SewaTenda`
+### 📅 Pertemuan 10 (24 – 30 Nov 2026) — `0209_SewaTenda`
 
 - **Mockup Antarmuka 17 Layar** (`a90b851`): Unggah hasil desain 10 layar utama dan 7 layar CRUDS/detail ke dalam `docs/` (`UI_Preview.png`, `UI_Preview_CRUDS.png`).
-- **Revisi SRS ke v1.6** (`ac37436`): Pembaruan README dan dokumen SRS menjadi versi 1.6 — penambahan activity diagram CRUDS pada Appendix B.5–B.9 (29 halaman, 7 gambar).
-- **Pemecahan Repositori** ⏳: Pemisahan kode menjadi **`0209_SewaTenda`** (Mobile: Android + dokumen) dan **`0209_API_SewaTenda`** (API: Express + MySQL), b
+- **Revisi SRS v1.6** (`ac37436`): Pembaruan README dan dokumen SRS menjadi versi 1.6 — penambahan activity diagram CRUDS pada Appendix B.5–B.9 (29 halaman, 7 gambar).
+- **Pemecahan Repositori** (`ac37436`, dilanjutkan 27 Nov): Pemisahan kode menjadi **`0209_SewaTenda`** (Mobile: Android + dokumen) dan **`0209_API_SewaTenda`** (API: PHP + MySQL).
+
+### 📅 Pertemuan 11 (1 – 7 Des 2026) — `0209_API_SewaTenda`
+
+- **Fondasi REST API PHP** (`c85342a`, `055d070`, `3a3bed8`, `d740043`, `8ba0d5b`, `5032f1e`, `c8632df`, `ead374d`): README, skema MySQL 7 tabel, status `terlambat`, koneksi mysqli, tarif denda 20%, helper JSON/CORS/JWT/prepared statement, dan endpoint health.
+- **Autentikasi JWT** (`fca5991`, `d5c403d`, `c3802a4`, `ec1fefe`, `e232d0b`, `a6283ac`, `7894859`): registrasi (password minimal 8 karakter, role admin), login access unlimited, refresh token, logout pencabutan token, dan profil pengguna.
+- **Revisi SRS v1.7**: sinkronisasi Appendix D dengan implementasi API — tarif denda 20% dan ISS-02 resolved.
+
+### 📅 Pertemuan 12 (8 – 14 Des 2026) — `0209_API_SewaTenda`
+
+- **Lima modul CRUDS** (`082c5c4`, `7daae70`, `7104417`, `890cb61`, `5f9ccea`, `61fce41`, `239af3e`, `6df2185`, `883d7c8`, `6786650`, `07d553d`): kategori, unit alat + stok, pelanggan + riwayat, transaksi + struk PDF, pengembalian + denda; pencarian `?q=` dan guard hapus referensial.
+- **Dashboard, laporan, dan routing** (`c4932f3`, `80d6a03`, `287e33c`, `33fecf9`): ringkasan statistik, laporan json/pdf/xlsx, rewrite REST `/v1`, dan sinkronisasi README.
+- Repo API mencapai **30 commit bertahap** dengan pesan Bahasa Indonesia. ✅
+
+### 📅 Pertemuan 13 (15 – 21 Des 2026) — `0209_SewaTenda`
+
+⏳ Rencana: kerangka aplikasi Android (tema hijau–coklat, Navigation Compose, Retrofit, AuthInterceptor), login, dan dasbor.
+
+### 📅 Pertemuan 14 (22 – 28 Des 2026) — `0209_SewaTenda`
+
+⏳ Rencana: 5 modul CRUDS (daftar, form, pencarian, dan hapus) pada aplikasi Android.
+
+### 📅 Pertemuan 15 (29 Des 2026 – 4 Jan 2027) — `0209_SewaTenda`
+
+⏳ Rencana: penyimpanan berkas struk PDF, validasi form, penanganan kondisi galat dan data kosong.
+
+### 📅 Pertemuan 16 (5 – 11 Jan 2027) — `0209_SewaTenda` + `0209_API_SewaTenda`
+
+⏳ Rencana: pengujian menyeluruh, perbaikan bug, persiapan demo dan presentasi akhir.
+
+> **Keterangan:** ✅ selesai · ⏳ belum dimulai. Hash commit di atas adalah hash asli
+> (7 karakter pertama) dari riwayat masing-masing repositori. Target tanggal dapat
+> disesuaikan dengan jadwal presentasi.
+
+---
+
+## 🎨 Desain Antarmuka
+
+Tema **hijau hutan dan coklat tanah** — merepresentasikan suasana alam pendakian.
+
+| Warna | Kode Hex | Penggunaan |
+|-------|----------|------------|
+| Hijau utama | `#2F6B4F` | App bar, tombol primer, aksen aktif |
+| Hijau gelap | `#1F4D38` | Gradasi, elemen sekunder |
+| Coklat | `#8B5E3C` | Aksen denda, badge peringatan |
+| Krem | `#F7F3EC` | Latar halaman |
+| Tinta | `#2A2622` | Teks utama |
+
+Ketujuh belas layar mockup mencakup: Splash, Login, Register, Dasbor, Kategori Alat,
+Unit Alat & Stok, Pelanggan, Transaksi Penyewaan, Pengembalian & Denda, Profil,
+5 form CRUDS, Detail Transaksi & Struk, serta Konfirmasi Hapus.
+
+---
+
+## 🗺️ Rencana Pengembangan
+
+### 📄 Dokumen dan Desain
+
+- [x] Analisis kebutuhan dan penyusunan SRS (v1.7)
+- [x] Activity diagram CRUDS — Appendix B.5–B.9
+- [x] Mockup antarmuka 17 layar
+
+### 🖥️ Repositori API — [`0209_API_SewaTenda`](https://github.com/anzein-zayn/0209_API_SewaTenda)
+
+- [ ] Skema MySQL 5 tabel + data awal
+- [ ] Autentikasi JWT (access + refresh token)
+- [ ] CRUDS Kategori Alat, Unit Alat, Pelanggan
+- [ ] CRUDS Transaksi Penyewaan dan Pengembalian/Denda
+- [ ] Endpoint dasbor dan laporan
+
+### 📱 Repositori Mobile — [`0209_SewaTenda`](https://github.com/anzein-zayn/0209_SewaTenda)
+
+- [ ] Kerangka aplikasi: tema, navigasi, Retrofit, AuthInterceptor
+- [ ] Autentikasi JWT dan refresh token
+- [ ] Dasbor dan 5 modul CRUDS
+- [ ] Penyimpanan berkas struk PDF
+- [ ] Pengujian dan demo presentasi
+
+---
+
+## 📄 Lisensi dan Catatan Akademik
+
+Proyek ini dibuat untuk keperluan **akademik** (Project Akhir PAM 2026) dan tidak untuk
+distribusi komersial. Dokumen SRS, desain antarmuka, dan kode sumber merupakan karya
+mahasiswa penulis.
+
+**Rujukan pedoman:** *Pedoman Project Akhir Pengembangan Aplikasi Mobile 2026* —
+Bagian C (ketentuan repositori), Bagian D (persyaratan minimal fitur), Bagian F (penilaian).
+
+---
+
+## 👤 Penulis
+
+| Keterangan | Isi |
+|---|---|
+| **Nama** | Andy Zaky Zein |
+| **NIM** | 20240140209 |
+| **Kelas** | C |
+| **Program Studi** | Teknologi Informasi |
+| **Mata Kuliah** | Pengembangan Aplikasi Mobile (PAM) 2026 |
+| **Dosen Pengampu** | _\<diisi\>_ |
+| **NIDN** | _\<diisi\>_ |
+
+---
+
+<p align="center">
+  <sub>© 2026 — SewaTenda · Project Akhir Pengembangan Aplikasi Mobile</sub>
+</p>
