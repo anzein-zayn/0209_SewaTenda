@@ -376,7 +376,10 @@ berdasarkan riwayat `git commit` pada
 
 ### 📅 Pertemuan 13 (10 – 16 Des 2026) — `0209_SewaTenda`
 
-⏳ Rencana: kerangka aplikasi Android (tema hijau–coklat, Navigation Compose, Retrofit, AuthInterceptor), login, dan dasbor.
+- **Struktur & fondasi Android** (`ae9fd28`, `842c953`, `e05ee23`, `80095a0`, `a14f28c`, `b63e695`): Gradle wrapper, `.gitignore`, manifest + izin internet, sumber daya string/warna/tema, ikon launcher, serta palet hijau–coklat dan tipografi. `minSdk 26`, light mode sesuai SRS.
+- **Model & layanan API** (`bde8cc3`, `71aba50`, `2dfe911`, `c99c605`, `80df63a`, `b6dd01f`): DTO sesuai Appendix D dan layanan Retrofit untuk auth, kategori, unit alat, pelanggan, transaksi, pengembalian, serta laporan.
+- **Autentikasi & jaringan** (`ed34508`, `a12b973`): `SesiManager` berbasis `EncryptedSharedPreferences`, `AuthInterceptor` Bearer token, dan `AuthAuthenticator` untuk refresh otomatis saat HTTP 401.
+- **Injeksi dependencies & UI dasar** (`2eb5a47`, `a567787`, `72fd686`, `e198466`, `c318201`): `ContainerApp`, status UI, ViewModel login/beranda, layar login, serta beranda dengan ringkasan dari `GET /dashboard/summary`.
 
 ### 📅 Pertemuan 14 (17 – 23 Des 2026) — `0209_SewaTenda`
 
