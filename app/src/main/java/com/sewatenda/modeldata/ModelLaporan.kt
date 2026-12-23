@@ -8,7 +8,9 @@ data class RingkasanDashboard(
     @SerialName("total_unit") val totalUnit: Int = 0,
     @SerialName("transaksi_aktif") val transaksiAktif: Int = 0,
     val terlambat: Int = 0,
-    @SerialName("total_denda_bulan_ini") val totalDendaBulanIni: Double = 0.0
+    @SerialName("total_denda_bulan_ini") val totalDendaBulanIni: Double = 0.0,
+    @SerialName("total_transaksi") val totalTransaksi: Int = 0,
+    @SerialName("total_pelanggan") val totalPelanggan: Int = 0
 )
 
 @Serializable
