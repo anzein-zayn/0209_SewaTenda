@@ -16,7 +16,7 @@ class JaringanRepositoryPelanggan(
     private val service: ServiceApiPelanggan
 ) : RepositoryPelanggan {
     override suspend fun getPelanggan(q: String?): List<PelangganDto> {
-        val respons = service.getPelanggan(q)
+        val respons = service.getPelanggan(q, 100)
         if (!respons.success) throw Exception(respons.message ?: "Gagal memuat pelanggan")
         return respons.data.orEmpty()
     }
@@ -48,7 +48,9 @@ class JaringanRepositoryPelanggan(
     override suspend fun deletePelanggan(id: Int) {
         val respons = service.deletePelanggan(id)
         if (!respons.isSuccessful) {
-            throw Exception("Gagal menghapus pelanggan (HTTP ${respons.code()})")
+            throw Exception(
+                pesanErrorHttp(respons.code(), respons.errorBody()?.string(), "Gagal menghapus pelanggan")
+            )
         }
     }
 }

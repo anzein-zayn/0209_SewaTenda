@@ -14,7 +14,10 @@ import retrofit2.http.Query
 
 interface ServiceApiPelanggan {
     @GET("pelanggan")
-    suspend fun getPelanggan(@Query("q") q: String? = null): ApiResponse<List<PelangganDto>>
+    suspend fun getPelanggan(
+        @Query("q") q: String? = null,
+        @Query("limit") limit: Int? = null
+    ): ApiResponse<List<PelangganDto>>
 
     @GET("pelanggan/{id}")
     suspend fun getPelangganById(@Path("id") id: Int): ApiResponse<PelangganDto>

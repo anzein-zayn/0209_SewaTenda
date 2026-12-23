@@ -11,7 +11,7 @@ import com.sewatenda.repositori.RepositoryPelanggan
 import kotlinx.coroutines.launch
 
 class PelangganEntryViewModel(
-    private val repository: RepositoryPelanggan
+    repository: RepositoryPelanggan
 ) : PelangganFormVm(repository, 0)
 
 class PelangganEditViewModel(
@@ -29,20 +29,34 @@ open class PelangganFormVm(
     var catatan by mutableStateOf("")
     var status by mutableStateOf<StatusForm>(StatusForm.Idle)
         private set
+    var memuat by mutableStateOf(false)
+        private set
+
+    private var sudahDimuat = false
+
+    fun bersihkanError() {
+        if (status is StatusForm.Error) status = StatusForm.Idle
+    }
 
     fun load() {
-        if (id == 0) return
+        if (id == 0 || sudahDimuat) {
+            if (id == 0) status = StatusForm.Idle
+            return
+        }
         viewModelScope.launch {
-            status = StatusForm.Loading
+            memuat = true
             try {
                 val item = repository.getPelangganById(id)
                 nama = item.nama
                 telepon = item.noTelepon
                 alamat = item.alamat.orEmpty()
                 catatan = item.catatan.orEmpty()
+                sudahDimuat = true
                 status = StatusForm.Idle
             } catch (e: Exception) {
                 status = StatusForm.Error(e.message ?: "Gagal memuat data")
+            } finally {
+                memuat = false
             }
         }
     }

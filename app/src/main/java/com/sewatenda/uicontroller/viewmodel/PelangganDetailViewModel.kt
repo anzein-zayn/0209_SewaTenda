@@ -16,10 +16,14 @@ class PelangganDetailViewModel(
     val id: Int = savedStateHandle.get<Int>("id") ?: 0
     var detail by mutableStateOf<StatusUiDetailPelanggan>(StatusUiDetailPelanggan.Loading)
         private set
+    var pesanError by mutableStateOf<String?>(null)
+        private set
+    var memproses by mutableStateOf(false)
+        private set
 
     fun load() {
         viewModelScope.launch {
-            detail = StatusUiDetailPelanggan.Loading
+            if (detail !is StatusUiDetailPelanggan.Success) detail = StatusUiDetailPelanggan.Loading
             detail = try {
                 StatusUiDetailPelanggan.Success(repository.getPelangganById(id))
             } catch (e: Exception) {
@@ -30,12 +34,20 @@ class PelangganDetailViewModel(
 
     fun hapus(onSelesai: () -> Unit) {
         viewModelScope.launch {
+            memproses = true
+            pesanError = null
             try {
                 repository.deletePelanggan(id)
+                memproses = false
                 onSelesai()
             } catch (e: Exception) {
-                detail = StatusUiDetailPelanggan.Error(e.message ?: "Gagal menghapus pelanggan")
+                memproses = false
+                pesanError = e.message ?: "Gagal menghapus pelanggan"
             }
         }
+    }
+
+    fun bersihkanError() {
+        pesanError = null
     }
 }
