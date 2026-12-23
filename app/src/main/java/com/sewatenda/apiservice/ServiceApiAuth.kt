@@ -9,6 +9,9 @@ import retrofit2.http.Body
 import retrofit2.http.POST
 
 interface ServiceApiAuth {
+    @POST("auth/register")
+    suspend fun register(@Body body: com.sewatenda.modeldata.RegisterRequest): ApiResponse<com.sewatenda.modeldata.UserDto>
+
     @POST("auth/login")
     suspend fun login(@Body body: LoginRequest): ApiResponse<LoginData>
 
