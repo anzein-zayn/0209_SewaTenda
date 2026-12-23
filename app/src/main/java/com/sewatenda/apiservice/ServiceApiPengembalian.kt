@@ -20,7 +20,8 @@ interface ServiceApiPengembalian {
         @Query("q") q: String? = null,
         @Query("status_denda") statusDenda: String? = null,
         @Query("from") from: String? = null,
-        @Query("to") to: String? = null
+        @Query("to") to: String? = null,
+        @Query("limit") limit: Int? = null
     ): ApiResponse<List<PengembalianDto>>
 
     @GET("pengembalian/{id}")

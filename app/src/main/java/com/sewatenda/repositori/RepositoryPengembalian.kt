@@ -23,7 +23,7 @@ class JaringanRepositoryPengembalian(
     override suspend fun getPengembalian(
         q: String?, statusDenda: String?, from: String?, to: String?
     ): List<PengembalianDto> {
-        val respons = service.getPengembalian(q, statusDenda, from, to)
+        val respons = service.getPengembalian(q, statusDenda, from, to, 100)
         if (!respons.success) throw Exception(respons.message ?: "Gagal memuat pengembalian")
         return respons.data.orEmpty()
     }
@@ -63,7 +63,9 @@ class JaringanRepositoryPengembalian(
     override suspend fun deletePengembalian(id: Int) {
         val respons = service.deletePengembalian(id)
         if (!respons.isSuccessful) {
-            throw Exception("Gagal menghapus pengembalian (HTTP ${respons.code()})")
+            throw Exception(
+                pesanErrorHttp(respons.code(), respons.errorBody()?.string(), "Gagal menghapus pengembalian")
+            )
         }
     }
 }

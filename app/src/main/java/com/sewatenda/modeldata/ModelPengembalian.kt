@@ -13,7 +13,10 @@ data class PengembalianDto(
     @SerialName("status_denda") val statusDenda: String = "belum_bayar",
     val catatan: String? = null,
     @SerialName("pelanggan_nama") val pelangganNama: String? = null,
-    @SerialName("nama_unit") val namaUnit: String? = null
+    @SerialName("nama_unit") val namaUnit: String? = null,
+    val jumlah: Int = 0,
+    @SerialName("harga_per_hari") val hargaPerHari: Double = 0.0,
+    @SerialName("tanggal_kembali_rencana") val tanggalKembaliRencana: String? = null
 )
 
 @Serializable
