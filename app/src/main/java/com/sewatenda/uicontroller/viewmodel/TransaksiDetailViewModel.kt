@@ -16,10 +16,18 @@ class TransaksiDetailViewModel(
     val id: Int = savedStateHandle.get<Int>("id") ?: 0
     var detail by mutableStateOf<StatusUiDetailTransaksi>(StatusUiDetailTransaksi.Loading)
         private set
+    var pesanError by mutableStateOf<String?>(null)
+        private set
+    var memproses by mutableStateOf(false)
+        private set
+    var memuatStruk by mutableStateOf(false)
+        private set
+    var pesanStruk by mutableStateOf<String?>(null)
+        private set
 
     fun load() {
         viewModelScope.launch {
-            detail = StatusUiDetailTransaksi.Loading
+            if (detail !is StatusUiDetailTransaksi.Success) detail = StatusUiDetailTransaksi.Loading
             detail = try {
                 StatusUiDetailTransaksi.Success(repository.getTransaksiById(id))
             } catch (e: Exception) {
@@ -28,24 +36,57 @@ class TransaksiDetailViewModel(
         }
     }
 
+    // Endpoint status hanya mengembalikan id & status, jadi detail diambil ulang
+    // agar nama pelanggan, unit, dan harga tetap lengkap.
     fun ubahStatus(statusBaru: String) {
         viewModelScope.launch {
+            memproses = true
+            pesanError = null
             try {
-                detail = StatusUiDetailTransaksi.Success(repository.ubahStatus(id, statusBaru))
+                repository.ubahStatus(id, statusBaru)
+                detail = StatusUiDetailTransaksi.Success(repository.getTransaksiById(id))
             } catch (e: Exception) {
-                detail = StatusUiDetailTransaksi.Error(e.message ?: "Gagal mengubah status")
+                pesanError = e.message ?: "Gagal mengubah status"
+            } finally {
+                memproses = false
             }
         }
     }
 
-    fun hapus(onSelesai: () -> Unit) {
+    fun unduhStruk(onSukses: (ByteArray) -> Unit) {
         viewModelScope.launch {
+            memuatStruk = true
+            pesanStruk = null
             try {
-                repository.deleteTransaksi(id)
-                onSelesai()
+                onSukses(repository.unduhStruk(id))
             } catch (e: Exception) {
-                detail = StatusUiDetailTransaksi.Error(e.message ?: "Gagal membatalkan transaksi")
+                pesanStruk = e.message ?: "Gagal mengunduh struk"
+            } finally {
+                memuatStruk = false
             }
         }
+    }
+
+    fun bersihkanPesanStruk() {
+        pesanStruk = null
+    }
+
+    fun hapus(onSelesai: () -> Unit) {
+        viewModelScope.launch {
+            memproses = true
+            pesanError = null
+            try {
+                repository.deleteTransaksi(id)
+                memproses = false
+                onSelesai()
+            } catch (e: Exception) {
+                memproses = false
+                pesanError = e.message ?: "Gagal membatalkan transaksi"
+            }
+        }
+    }
+
+    fun bersihkanError() {
+        pesanError = null
     }
 }

@@ -14,6 +14,7 @@ interface RepositoryTransaksi {
     suspend fun createTransaksi(request: TransaksiRequest): TransaksiDto
     suspend fun updateTransaksi(id: Int, request: TransaksiRequest): TransaksiDto
     suspend fun ubahStatus(id: Int, status: String): TransaksiDto
+    suspend fun unduhStruk(id: Int): ByteArray
     suspend fun deleteTransaksi(id: Int)
 }
 
@@ -23,7 +24,7 @@ class JaringanRepositoryTransaksi(
     override suspend fun getTransaksi(
         q: String?, status: String?, from: String?, to: String?
     ): List<TransaksiDto> {
-        val respons = service.getTransaksi(q, status, from, to)
+        val respons = service.getTransaksi(q, status, from, to, 100)
         if (!respons.success) throw Exception(respons.message ?: "Gagal memuat transaksi")
         return respons.data.orEmpty()
     }
@@ -60,10 +61,17 @@ class JaringanRepositoryTransaksi(
         return respons.data!!
     }
 
+    override suspend fun unduhStruk(id: Int): ByteArray {
+        val body = service.unduhStruk(id)
+        return body.use { it.bytes() }
+    }
+
     override suspend fun deleteTransaksi(id: Int) {
         val respons = service.deleteTransaksi(id)
         if (!respons.isSuccessful) {
-            throw Exception("Gagal membatalkan transaksi (HTTP ${respons.code()})")
+            throw Exception(
+                pesanErrorHttp(respons.code(), respons.errorBody()?.string(), "Gagal membatalkan transaksi")
+            )
         }
     }
 }

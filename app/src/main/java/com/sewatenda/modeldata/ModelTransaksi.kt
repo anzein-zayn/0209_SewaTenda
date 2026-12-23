@@ -19,10 +19,16 @@ data class TransaksiDto(
 )
 
 @Serializable
-data class TransaksiPelanggan(val nama: String = "")
+data class TransaksiPelanggan(
+    val nama: String = "",
+    val telepon: String = ""
+)
 
 @Serializable
-data class TransaksiUnit(val nama: String = "")
+data class TransaksiUnit(
+    val nama: String = "",
+    @SerialName("harga_sewa") val hargaSewa: Double = 0.0
+)
 
 @Serializable
 data class TransaksiRequest(

@@ -22,7 +22,8 @@ interface ServiceApiTransaksi {
         @Query("q") q: String? = null,
         @Query("status") status: String? = null,
         @Query("from") from: String? = null,
-        @Query("to") to: String? = null
+        @Query("to") to: String? = null,
+        @Query("limit") limit: Int? = null
     ): ApiResponse<List<TransaksiDto>>
 
     @GET("transaksi/{id}")
