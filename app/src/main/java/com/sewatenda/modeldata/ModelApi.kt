@@ -15,6 +15,9 @@ data class ApiResponse<T>(
 data class LoginRequest(val email: String, val password: String)
 
 @Serializable
+data class RegisterRequest(val nama: String, val email: String, val password: String)
+
+@Serializable
 data class RefreshRequest(@SerialName("refresh_token") val refreshToken: String)
 
 @Serializable

@@ -11,6 +11,9 @@ import com.sewatenda.apiservice.ServiceApiTransaksi
 import com.sewatenda.apiservice.ServiceApiPengembalian
 import com.sewatenda.apiservice.ServiceApiLaporan
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -21,12 +24,23 @@ import retrofit2.Retrofit
  * Untuk emulator: http://10.0.2.2:1913/0209_API_SewaTenda/v1/
  * 127.0.0.1 di Android merujuk ke perangkat itu sendiri, bukan laptop.
  */
-const val BASE_URL = "http://192.168.1.11:1913/0209_API_SewaTenda/v1/"
+const val BASE_URL = "http://127.0.0.1:1913/0209_API_SewaTenda/v1/"
 
 internal val jsonSewaTenda = Json {
     ignoreUnknownKeys = true
     isLenient = true
     coerceInputValues = true
+}
+
+/** Membaca pesan error dari body JSON API (mis. 409 "Kategori masih dipakai"). */
+internal fun pesanErrorHttp(code: Int, body: String?, fallback: String): String {
+    val pesan = try {
+        body?.takeIf { it.isNotBlank() }
+            ?.let { jsonSewaTenda.parseToJsonElement(it).jsonObject["message"]?.jsonPrimitive?.contentOrNull }
+    } catch (e: Exception) {
+        null
+    }
+    return pesan?.takeIf { it.isNotBlank() } ?: "$fallback (HTTP $code)"
 }
 
 interface ContainerApp {

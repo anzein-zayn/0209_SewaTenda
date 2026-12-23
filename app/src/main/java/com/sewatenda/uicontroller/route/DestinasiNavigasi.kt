@@ -1,30 +1,58 @@
 package com.sewatenda.uicontroller.route
 
 import androidx.annotation.StringRes
+import com.sewatenda.R
 
 interface DestinasiNavigasi {
     val route: String
     @get:StringRes val titleRes: Int
 }
 
+object DestinasiSplash : DestinasiNavigasi {
+    override val route = "splash"
+    override val titleRes = R.string.app_name
+}
+
 object DestinasiLogin : DestinasiNavigasi {
     override val route = "login"
-    override val titleRes = com.sewatenda.R.string.login_title
+    override val titleRes = R.string.login_title
 }
 
-object DestinasiHome : DestinasiNavigasi {
-    override val route = "home"
-    override val titleRes = com.sewatenda.R.string.home_title
+object DestinasiRegister : DestinasiNavigasi {
+    override val route = "register"
+    override val titleRes = R.string.register_title
 }
 
-object DestinasiKategoriList : DestinasiNavigasi {
-    override val route = "kategori_list"
-    override val titleRes = com.sewatenda.R.string.kategori_title
+// ---- 5 tab bottom navigation ----
+object DestinasiDashboard : DestinasiNavigasi {
+    override val route = "tab_dashboard"
+    override val titleRes = R.string.menu_dashboard
 }
 
+object DestinasiAlat : DestinasiNavigasi {
+    override val route = "tab_alat"
+    override val titleRes = R.string.menu_alat
+}
+
+object DestinasiPelangganTab : DestinasiNavigasi {
+    override val route = "tab_pelanggan"
+    override val titleRes = R.string.menu_pelanggan
+}
+
+object DestinasiTransaksiTab : DestinasiNavigasi {
+    override val route = "tab_transaksi"
+    override val titleRes = R.string.menu_transaksi
+}
+
+object DestinasiProfil : DestinasiNavigasi {
+    override val route = "tab_profil"
+    override val titleRes = R.string.menu_profil
+}
+
+// ---- kategori ----
 object DestinasiKategoriEntry : DestinasiNavigasi {
     override val route = "kategori_entry"
-    override val titleRes = com.sewatenda.R.string.kategori_entry_title
+    override val titleRes = R.string.kategori_entry_title
 }
 
 object DestinasiKategoriDetail {
@@ -39,14 +67,16 @@ object DestinasiKategoriEdit {
     fun route(id: Int) = "kategori_edit/$id"
 }
 
-object DestinasiUnitList : DestinasiNavigasi {
-    override val route = "unit_list"
-    override val titleRes = com.sewatenda.R.string.unit_title
+// ---- unit alat (kategoriId 0 = semua) ----
+object DestinasiUnitList {
+    const val routeWithArgs = "unit_list/{kategoriId}"
+    const val argKategori = "kategoriId"
+    fun route(kategoriId: Int = 0) = "unit_list/$kategoriId"
 }
 
 object DestinasiUnitEntry : DestinasiNavigasi {
     override val route = "unit_entry"
-    override val titleRes = com.sewatenda.R.string.unit_entry_title
+    override val titleRes = R.string.unit_entry_title
 }
 
 object DestinasiUnitDetail {
@@ -61,14 +91,10 @@ object DestinasiUnitEdit {
     fun route(id: Int) = "unit_edit/$id"
 }
 
-object DestinasiPelangganList : DestinasiNavigasi {
-    override val route = "pelanggan_list"
-    override val titleRes = com.sewatenda.R.string.pelanggan_title
-}
-
+// ---- pelanggan ----
 object DestinasiPelangganEntry : DestinasiNavigasi {
     override val route = "pelanggan_entry"
-    override val titleRes = com.sewatenda.R.string.pelanggan_entry_title
+    override val titleRes = R.string.pelanggan_entry_title
 }
 
 object DestinasiPelangganDetail {
@@ -83,14 +109,10 @@ object DestinasiPelangganEdit {
     fun route(id: Int) = "pelanggan_edit/$id"
 }
 
-object DestinasiTransaksiList : DestinasiNavigasi {
-    override val route = "transaksi_list"
-    override val titleRes = com.sewatenda.R.string.transaksi_title
-}
-
+// ---- transaksi ----
 object DestinasiTransaksiEntry : DestinasiNavigasi {
     override val route = "transaksi_entry"
-    override val titleRes = com.sewatenda.R.string.transaksi_entry_title
+    override val titleRes = R.string.transaksi_entry_title
 }
 
 object DestinasiTransaksiDetail {
@@ -105,14 +127,23 @@ object DestinasiTransaksiEdit {
     fun route(id: Int) = "transaksi_edit/$id"
 }
 
+object DestinasiStruk {
+    const val routeWithArgs = "transaksi_struk/{id}"
+    const val itemIdArg = "id"
+    fun route(id: Int) = "transaksi_struk/$id"
+}
+
+// ---- pengembalian ----
 object DestinasiPengembalianList : DestinasiNavigasi {
     override val route = "pengembalian_list"
-    override val titleRes = com.sewatenda.R.string.pengembalian_title
+    override val titleRes = R.string.pengembalian_title
 }
 
 object DestinasiPengembalianEntry : DestinasiNavigasi {
-    override val route = "pengembalian_entry"
-    override val titleRes = com.sewatenda.R.string.pengembalian_entry_title
+    override val route = "pengembalian_entry?transaksiId={transaksiId}"
+    const val argTransaksiId = "transaksiId"
+    fun route(transaksiId: Int = 0) = "pengembalian_entry?transaksiId=$transaksiId"
+    override val titleRes = R.string.pengembalian_entry_title
 }
 
 object DestinasiPengembalianDetail {
@@ -127,7 +158,8 @@ object DestinasiPengembalianEdit {
     fun route(id: Int) = "pengembalian_edit/$id"
 }
 
+// ---- laporan ----
 object DestinasiLaporan : DestinasiNavigasi {
     override val route = "laporan"
-    override val titleRes = com.sewatenda.R.string.laporan_title
+    override val titleRes = R.string.laporan_title
 }

@@ -13,23 +13,24 @@ fun CreationExtras.aplikasiSewaTenda(): SewaTendaApp =
 object PenyediaViewModel {
     val Factory = viewModelFactory {
         initializer { LoginViewModel(aplikasiSewaTenda().container.repositoryAuth) }
+        initializer { RegisterViewModel(aplikasiSewaTenda().container.repositoryAuth) }
         initializer {
-            HomeViewModel(
+            DashboardViewModel(
+                aplikasiSewaTenda().container.repositoryAuth,
+                aplikasiSewaTenda().container.repositoryLaporan,
+                aplikasiSewaTenda().container.repositoryTransaksi
+            )
+        }
+        initializer {
+            ProfilViewModel(
                 aplikasiSewaTenda().container.repositoryAuth,
                 aplikasiSewaTenda().container.repositoryLaporan
             )
         }
+
+        // ---- kategori ----
         initializer { KategoriListViewModel(aplikasiSewaTenda().container.repositoryKategori) }
         initializer { KategoriEntryViewModel(aplikasiSewaTenda().container.repositoryKategori) }
-        initializer { UnitListViewModel(aplikasiSewaTenda().container.repositoryUnitAlat) }
-        initializer { UnitEntryViewModel(aplikasiSewaTenda().container.repositoryUnitAlat) }
-        initializer { PelangganListViewModel(aplikasiSewaTenda().container.repositoryPelanggan) }
-        initializer { PelangganEntryViewModel(aplikasiSewaTenda().container.repositoryPelanggan) }
-        initializer { TransaksiListViewModel(aplikasiSewaTenda().container.repositoryTransaksi) }
-        initializer { TransaksiEntryViewModel(aplikasiSewaTenda().container.repositoryTransaksi) }
-        initializer { PengembalianListViewModel(aplikasiSewaTenda().container.repositoryPengembalian) }
-        initializer { PengembalianEntryViewModel(aplikasiSewaTenda().container.repositoryPengembalian) }
-        initializer { LaporanViewModel(aplikasiSewaTenda().container.repositoryLaporan) }
         initializer {
             KategoriDetailViewModel(
                 this.createSavedStateHandle(),
@@ -42,6 +43,15 @@ object PenyediaViewModel {
                 aplikasiSewaTenda().container.repositoryKategori
             )
         }
+
+        // ---- unit alat ----
+        initializer { UnitListViewModel(aplikasiSewaTenda().container.repositoryUnitAlat) }
+        initializer {
+            UnitEntryViewModel(
+                aplikasiSewaTenda().container.repositoryUnitAlat,
+                aplikasiSewaTenda().container.repositoryKategori
+            )
+        }
         initializer {
             UnitDetailViewModel(
                 this.createSavedStateHandle(),
@@ -51,9 +61,19 @@ object PenyediaViewModel {
         initializer {
             UnitEditViewModel(
                 this.createSavedStateHandle(),
-                aplikasiSewaTenda().container.repositoryUnitAlat
+                aplikasiSewaTenda().container.repositoryUnitAlat,
+                aplikasiSewaTenda().container.repositoryKategori
             )
         }
+
+        // ---- pelanggan ----
+        initializer {
+            PelangganListViewModel(
+                aplikasiSewaTenda().container.repositoryPelanggan,
+                aplikasiSewaTenda().container.repositoryTransaksi
+            )
+        }
+        initializer { PelangganEntryViewModel(aplikasiSewaTenda().container.repositoryPelanggan) }
         initializer {
             PelangganDetailViewModel(
                 this.createSavedStateHandle(),
@@ -66,6 +86,16 @@ object PenyediaViewModel {
                 aplikasiSewaTenda().container.repositoryPelanggan
             )
         }
+
+        // ---- transaksi ----
+        initializer { TransaksiListViewModel(aplikasiSewaTenda().container.repositoryTransaksi) }
+        initializer {
+            TransaksiEntryViewModel(
+                aplikasiSewaTenda().container.repositoryTransaksi,
+                aplikasiSewaTenda().container.repositoryPelanggan,
+                aplikasiSewaTenda().container.repositoryUnitAlat
+            )
+        }
         initializer {
             TransaksiDetailViewModel(
                 this.createSavedStateHandle(),
@@ -75,6 +105,26 @@ object PenyediaViewModel {
         initializer {
             TransaksiEditViewModel(
                 this.createSavedStateHandle(),
+                aplikasiSewaTenda().container.repositoryTransaksi,
+                aplikasiSewaTenda().container.repositoryPelanggan,
+                aplikasiSewaTenda().container.repositoryUnitAlat
+            )
+        }
+        initializer {
+            StrukViewModel(
+                this.createSavedStateHandle(),
+                aplikasiSewaTenda().container.repositoryTransaksi
+            )
+        }
+
+        // ---- pengembalian ----
+        initializer {
+            PengembalianListViewModel(aplikasiSewaTenda().container.repositoryPengembalian)
+        }
+        initializer {
+            PengembalianEntryViewModel(
+                this.createSavedStateHandle(),
+                aplikasiSewaTenda().container.repositoryPengembalian,
                 aplikasiSewaTenda().container.repositoryTransaksi
             )
         }
@@ -87,8 +137,12 @@ object PenyediaViewModel {
         initializer {
             PengembalianEditViewModel(
                 this.createSavedStateHandle(),
-                aplikasiSewaTenda().container.repositoryPengembalian
+                aplikasiSewaTenda().container.repositoryPengembalian,
+                aplikasiSewaTenda().container.repositoryTransaksi
             )
         }
+
+        // ---- laporan ----
+        initializer { LaporanViewModel(aplikasiSewaTenda().container.repositoryLaporan) }
     }
 }

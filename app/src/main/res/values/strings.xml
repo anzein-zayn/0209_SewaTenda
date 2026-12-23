@@ -66,4 +66,22 @@
     <string name="btn_lunasi">Lunasi Denda</string>
     <string name="laporan_title">Laporan</string>
     <string name="ringkasan_title">Ringkasan</string>
+    <string name="register_title">Buat Akun</string>
+    <string name="register_subtitle">Daftar untuk mulai mengelola penyewaan</string>
+    <string name="nama_lengkap_label">Nama lengkap</string>
+    <string name="konfirmasi_password_label">Konfirmasi password</string>
+    <string name="btn_daftar">Daftar Sekarang</string>
+    <string name="sudah_punya_akun">Sudah punya akun? Masuk</string>
+    <string name="belum_punya_akun">Belum punya akun? Daftar</string>
+    <string name="memproses">Memproses…</string>
+    <string name="menu_dashboard">Dashboard</string>
+    <string name="menu_alat">Alat</string>
+    <string name="menu_pelanggan">Pelanggan</string>
+    <string name="menu_transaksi">Transaksi</string>
+    <string name="menu_profil">Profil</string>
+    <string name="struk_title">Detail Transaksi &amp; Struk</string>
+    <string name="tersimpan_lokal">Tersimpan di perangkat</string>
+    <string name="unduh_pdf">Unduh PDF</string>
+    <string name="buka_file">Buka File</string>
+    <string name="buka_file_catatan">File dapat dibuka kembali kapan saja dari penyimpanan lokal.</string>
 </resources>
