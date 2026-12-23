@@ -17,20 +17,28 @@ class KategoriEditViewModel(
     val id: Int = savedStateHandle.get<Int>("id") ?: 0
     var nama by mutableStateOf("")
     var deskripsi by mutableStateOf("")
-    var ikon by mutableStateOf("")
+    var ikon by mutableStateOf("tent")
     var aktif by mutableStateOf(true)
     var status by mutableStateOf<StatusForm>(StatusForm.Idle)
         private set
+    var siap by mutableStateOf(false)
+        private set
+
+    fun bersihkanError() {
+        if (status is StatusForm.Error) status = StatusForm.Idle
+    }
 
     fun load() {
+        if (siap) return
         viewModelScope.launch {
             status = StatusForm.Loading
             try {
                 val item = repository.getKategoriById(id)
                 nama = item.nama
                 deskripsi = item.deskripsi.orEmpty()
-                ikon = item.ikon.orEmpty()
+                ikon = item.ikon?.takeIf { it.isNotBlank() } ?: "tent"
                 aktif = item.aktif == 1
+                siap = true
                 status = StatusForm.Idle
             } catch (e: Exception) {
                 status = StatusForm.Error(e.message ?: "Gagal memuat data")
@@ -47,7 +55,7 @@ class KategoriEditViewModel(
                     KategoriRequest(
                         nama = nama.trim(),
                         deskripsi = deskripsi.ifBlank { null },
-                        ikon = ikon.ifBlank { null },
+                        ikon = ikon.ifBlank { "tent" },
                         aktif = if (aktif) 1 else 0
                     )
                 )

@@ -14,24 +14,29 @@ class KategoriListViewModel(private val repository: RepositoryKategori) : ViewMo
         private set
     var query by mutableStateOf("")
 
-    fun load(kataKunci: String? = query) {
-        viewModelScope.launch {
-            daftar = StatusUiKategori.Loading
-            daftar = try {
-                StatusUiKategori.Success(repository.getKategori(kataKunci))
-            } catch (e: Exception) {
-                StatusUiKategori.Error(e.message ?: "Gagal memuat kategori")
+    private val semuaItem: List<KategoriDto>
+        get() = (daftar as? StatusUiKategori.Success)?.items.orEmpty()
+
+    val tampil: List<KategoriDto>
+        get() {
+            val kata = query.trim().lowercase()
+            if (kata.isBlank()) return semuaItem
+            return semuaItem.filter {
+                it.nama.lowercase().contains(kata) ||
+                    it.deskripsi.orEmpty().lowercase().contains(kata)
             }
         }
-    }
 
-    fun hapus(id: Int, onSelesai: () -> Unit) {
+    val jumlahKategori: Int get() = semuaItem.size
+    val totalUnit: Int get() = semuaItem.sumOf { it.jumlahUnit }
+
+    fun load() {
         viewModelScope.launch {
-            try {
-                repository.deleteKategori(id)
-                onSelesai()
+            if (daftar !is StatusUiKategori.Success) daftar = StatusUiKategori.Loading
+            daftar = try {
+                StatusUiKategori.Success(repository.getKategori(null))
             } catch (e: Exception) {
-                daftar = StatusUiKategori.Error(e.message ?: "Gagal menghapus kategori")
+                StatusUiKategori.Error(e.message ?: "Gagal memuat kategori")
             }
         }
     }

@@ -16,10 +16,14 @@ class KategoriDetailViewModel(
     val id: Int = savedStateHandle.get<Int>("id") ?: 0
     var detail by mutableStateOf<StatusUiDetail>(StatusUiDetail.Loading)
         private set
+    var pesanError by mutableStateOf<String?>(null)
+        private set
+    var menghapus by mutableStateOf(false)
+        private set
 
     fun load() {
         viewModelScope.launch {
-            detail = StatusUiDetail.Loading
+            if (detail !is StatusUiDetail.Success) detail = StatusUiDetail.Loading
             detail = try {
                 StatusUiDetail.Success(repository.getKategoriById(id))
             } catch (e: Exception) {
@@ -30,12 +34,20 @@ class KategoriDetailViewModel(
 
     fun hapus(onSelesai: () -> Unit) {
         viewModelScope.launch {
+            menghapus = true
+            pesanError = null
             try {
                 repository.deleteKategori(id)
+                menghapus = false
                 onSelesai()
             } catch (e: Exception) {
-                detail = StatusUiDetail.Error(e.message ?: "Gagal menghapus kategori")
+                menghapus = false
+                pesanError = e.message ?: "Gagal menghapus kategori"
             }
         }
+    }
+
+    fun bersihkanError() {
+        pesanError = null
     }
 }

@@ -1,80 +1,78 @@
 package com.sewatenda.uicontroller.view
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.sewatenda.R
+import com.sewatenda.ui.theme.Krem
 import com.sewatenda.uicontroller.viewmodel.KategoriEditViewModel
 import com.sewatenda.uicontroller.viewmodel.PenyediaViewModel
 import com.sewatenda.uicontroller.viewmodel.StatusForm
+import com.sewatenda.util.Validasi
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HalamanKategoriEdit(
     kembali: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: KategoriEditViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
-    LaunchedEffect(viewModel.id) { viewModel.load() }
+    LaunchedEffect(Unit) { viewModel.load() }
 
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.kategori_edit_title)) }) }
-    ) { padding ->
-        Column(
-            modifier = Modifier.padding(padding).padding(16.dp).fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            OutlinedTextField(
-                value = viewModel.nama,
-                onValueChange = { viewModel.nama = it },
-                label = { Text(stringResource(R.string.nama_label)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-            OutlinedTextField(
-                value = viewModel.deskripsi,
-                onValueChange = { viewModel.deskripsi = it },
-                label = { Text(stringResource(R.string.deskripsi_label)) },
-                modifier = Modifier.fillMaxWidth()
-            )
-            OutlinedTextField(
-                value = viewModel.ikon,
-                onValueChange = { viewModel.ikon = it },
-                label = { Text(stringResource(R.string.ikon_label)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = viewModel.aktif, onCheckedChange = { viewModel.aktif = it })
-                Text(stringResource(R.string.aktif_label))
-            }
-            when (val status = viewModel.status) {
-                is StatusForm.Error -> Text(status.message, color = MaterialTheme.colorScheme.error)
-                is StatusForm.Loading -> Text("Menyimpan…")
-                else -> Unit
-            }
-            Button(onClick = { viewModel.simpan(kembali) }, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.btn_simpan))
-            }
+    var errNama by remember { mutableStateOf<String?>(null) }
+
+    fun cobaSimpan() {
+        errNama = Validasi.hurufWajib(viewModel.nama, "Nama kategori")
+        if (errNama == null) {
+            viewModel.simpan { kembali() }
         }
     }
+
+    val status = viewModel.status
+    if (!viewModel.siap && status is StatusForm.Loading) {
+        Column(modifier = modifier.fillMaxSize().background(Krem)) {
+            HeaderHalaman(judul = "Ubah Kategori", kembali = kembali)
+            LoadingScreen(Modifier.weight(1f))
+        }
+        return
+    }
+    if (!viewModel.siap && status is StatusForm.Error) {
+        Column(modifier = modifier.fillMaxSize().background(Krem)) {
+            HeaderHalaman(judul = "Ubah Kategori", kembali = kembali)
+            KolomError(status.message) { viewModel.load() }
+        }
+        return
+    }
+
+    LayarFormKategori(
+        judul = "Ubah Kategori",
+        teksTombol = "Simpan Perubahan",
+        nama = viewModel.nama,
+        onNama = {
+            viewModel.nama = Validasi.saringHuruf(it)
+            errNama = null
+            viewModel.bersihkanError()
+        },
+        errNama = errNama,
+        deskripsi = viewModel.deskripsi,
+        onDeskripsi = {
+            viewModel.deskripsi = it
+            viewModel.bersihkanError()
+        },
+        ikon = viewModel.ikon,
+        onIkon = { viewModel.ikon = it },
+        aktif = viewModel.aktif,
+        onAktif = { viewModel.aktif = it },
+        memuat = viewModel.siap && status is StatusForm.Loading,
+        pesanError = if (viewModel.siap) (status as? StatusForm.Error)?.message else null,
+        onSimpan = { cobaSimpan() },
+        onKembali = kembali,
+        modifier = modifier
+    )
 }

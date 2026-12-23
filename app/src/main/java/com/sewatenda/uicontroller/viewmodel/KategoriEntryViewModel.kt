@@ -12,10 +12,14 @@ import kotlinx.coroutines.launch
 class KategoriEntryViewModel(private val repository: RepositoryKategori) : ViewModel() {
     var nama by mutableStateOf("")
     var deskripsi by mutableStateOf("")
-    var ikon by mutableStateOf("")
+    var ikon by mutableStateOf("tent")
     var aktif by mutableStateOf(true)
     var status by mutableStateOf<StatusForm>(StatusForm.Idle)
         private set
+
+    fun bersihkanError() {
+        if (status is StatusForm.Error) status = StatusForm.Idle
+    }
 
     fun simpan(onSelesai: () -> Unit) {
         viewModelScope.launch {
@@ -25,7 +29,7 @@ class KategoriEntryViewModel(private val repository: RepositoryKategori) : ViewM
                     KategoriRequest(
                         nama = nama.trim(),
                         deskripsi = deskripsi.ifBlank { null },
-                        ikon = ikon.ifBlank { null },
+                        ikon = ikon.ifBlank { "tent" },
                         aktif = if (aktif) 1 else 0
                     )
                 )

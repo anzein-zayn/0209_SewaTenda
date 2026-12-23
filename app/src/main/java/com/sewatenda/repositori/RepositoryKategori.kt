@@ -16,7 +16,7 @@ class JaringanRepositoryKategori(
     private val service: ServiceApiKategori
 ) : RepositoryKategori {
     override suspend fun getKategori(q: String?): List<KategoriDto> {
-        val respons = service.getKategori(q)
+        val respons = service.getKategori(q, 100)
         if (!respons.success) throw Exception(respons.message ?: "Gagal memuat kategori")
         return respons.data.orEmpty()
     }
@@ -48,7 +48,9 @@ class JaringanRepositoryKategori(
     override suspend fun deleteKategori(id: Int) {
         val respons = service.deleteKategori(id)
         if (!respons.isSuccessful) {
-            throw Exception("Gagal menghapus kategori (HTTP ${respons.code()})")
+            throw Exception(
+                pesanErrorHttp(respons.code(), respons.errorBody()?.string(), "Gagal menghapus kategori")
+            )
         }
     }
 }

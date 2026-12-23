@@ -14,7 +14,10 @@ import retrofit2.http.Query
 
 interface ServiceApiKategori {
     @GET("kategori")
-    suspend fun getKategori(@Query("q") q: String? = null): ApiResponse<List<KategoriDto>>
+    suspend fun getKategori(
+        @Query("q") q: String? = null,
+        @Query("limit") limit: Int? = null
+    ): ApiResponse<List<KategoriDto>>
 
     @GET("kategori/{id}")
     suspend fun getKategoriById(@Path("id") id: Int): ApiResponse<KategoriDto>
