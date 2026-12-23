@@ -19,7 +19,8 @@ interface ServiceApiUnitAlat {
     suspend fun getUnitAlat(
         @Query("q") q: String? = null,
         @Query("kategori_id") kategoriId: Int? = null,
-        @Query("kondisi") kondisi: String? = null
+        @Query("kondisi") kondisi: String? = null,
+        @Query("limit") limit: Int? = null
     ): ApiResponse<List<UnitAlatDto>>
 
     @GET("unit-alat/{id}")

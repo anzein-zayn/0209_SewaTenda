@@ -24,7 +24,7 @@ class JaringanRepositoryUnitAlat(
     override suspend fun getUnitAlat(
         q: String?, kategoriId: Int?, kondisi: String?
     ): List<UnitAlatDto> {
-        val respons = service.getUnitAlat(q, kategoriId, kondisi)
+        val respons = service.getUnitAlat(q, kategoriId, kondisi, 100)
         if (!respons.success) throw Exception(respons.message ?: "Gagal memuat unit alat")
         return respons.data.orEmpty()
     }
@@ -64,7 +64,9 @@ class JaringanRepositoryUnitAlat(
     override suspend fun deleteUnitAlat(id: Int) {
         val respons = service.deleteUnitAlat(id)
         if (!respons.isSuccessful) {
-            throw Exception("Gagal menghapus unit alat (HTTP ${respons.code()})")
+            throw Exception(
+                pesanErrorHttp(respons.code(), respons.errorBody()?.string(), "Gagal menghapus unit alat")
+            )
         }
     }
 }
