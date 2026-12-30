@@ -6,9 +6,9 @@
 [![Bahasa](https://img.shields.io/badge/Bahasa-Kotlin-7F52FF?logo=kotlin&logoColor=white)](#)
 [![Antarmuka](https://img.shields.io/badge/Antarmuka-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)](#)
 [![Arsitektur](https://img.shields.io/badge/Arsitektur-MVVM-2F6B4F)](#)
-[![SRS](https://img.shields.io/badge/SRS-v1.7-8B5E3C)](docs/SRS_SewaTenda_20240140209.pdf)
+[![SRS](https://img.shields.io/badge/SRS-v1.7-8B5E3C)](docs/SewaTenda_SRS_0209.pdf)
 [![API](https://img.shields.io/badge/API-0209__API__SewaTenda-777BB4?logo=php&logoColor=white)](https://github.com/anzein-zayn/0209_API_SewaTenda)
-[![Status](https://img.shields.io/badge/Status-Dalam%20Pengembangan-B26B00)](#-progress-mingguan-weekly-progress)
+[![Status](https://img.shields.io/badge/Status-Selesai-2F6B4F)](#-progress-mingguan-weekly-progress)
 
 ---
 
@@ -29,7 +29,7 @@ autentikasi **JWT** dan basis data **MySQL**.
 | **Jenis** | Tugas Akademik — Project Akhir |
 | **Repositori Mobile** | [`0209_SewaTenda`](https://github.com/anzein-zayn/0209_SewaTenda) — aplikasi Android (4 digit NIM terakhir + nama project) |
 | **Repositori API** | [`0209_API_SewaTenda`](https://github.com/anzein-zayn/0209_API_SewaTenda) — REST API backend (4 digit NIM terakhir + `API` + nama project) |
-| **Dokumen SRS** | [`docs/SRS_SewaTenda_20240140209.pdf`](docs/SRS_SewaTenda_20240140209.pdf) — v1.7, 29 halaman, Appendix A–E |
+| **Dokumen SRS** | [`docs/SewaTenda_SRS_0209.pdf`](docs/SewaTenda_SRS_0209.pdf) — v1.7, 29 halaman, Appendix A–E |
 
 > **Catatan:** proyek ini dipecah menjadi **dua repositori terpisah** sesuai pedoman —
 > **Mobile** untuk aplikasi Android dan **API** untuk backend. Dokumen SRS, mockup, dan
@@ -42,16 +42,16 @@ autentikasi **JWT** dan basis data **MySQL**.
 
 | No | Modul | Deskripsi | Status |
 |----|-------|-----------|--------|
-| 1 | **Autentikasi** | Login dan register admin, Access Token (JWT, unlimited hingga logout) + Refresh Token (berlaku sampai logout) | ⏳ |
-| 2 | **Dasbor** | Ringkasan stok, transaksi aktif, keterlambatan, dan total denda | ⏳ |
-| 3 | **Kategori Alat** | CRUDS kategori (tenda, carrier, sleeping bag, matras, headlamp) | ⏳ |
-| 4 | **Unit Alat & Stok** | CRUDS unit alat, kondisi alat, harga sewa per hari, stok berkurang otomatis | ⏳ |
-| 5 | **Pelanggan** | CRUDS data pelanggan beserta riwayat penyewaan | ⏳ |
-| 6 | **Transaksi Penyewaan** | CRUDS transaksi, perhitungan biaya otomatis, struk PDF | ⏳ |
-| 7 | **Pengembalian & Denda** | CRUDS pengembalian, denda keterlambatan otomatis, status pembayaran denda | ⏳ |
-| 8 | **Laporan** | Rekap transaksi dan pendapatan per periode | ⏳ |
-| 9 | **Profil** | Profil admin, logout, informasi aplikasi | ⏳ |
-| 10 | **Penyimpanan Berkas** | Menyimpan dan membaca struk PDF di penyimpanan lokal perangkat | ⏳ |
+| 1 | **Autentikasi** | Login dan register admin, Access Token (JWT, unlimited hingga logout) + Refresh Token (berlaku sampai logout) | ✅ |
+| 2 | **Dasbor** | Ringkasan stok, transaksi aktif, keterlambatan, dan total denda | ✅ |
+| 3 | **Kategori Alat** | CRUDS kategori (tenda, carrier, sleeping bag, matras, headlamp) | ✅ |
+| 4 | **Unit Alat & Stok** | CRUDS unit alat, kondisi alat, harga sewa per hari, stok berkurang otomatis | ✅ |
+| 5 | **Pelanggan** | CRUDS data pelanggan beserta riwayat penyewaan | ✅ |
+| 6 | **Transaksi Penyewaan** | CRUDS transaksi, perhitungan biaya otomatis, struk PDF | ✅ |
+| 7 | **Pengembalian & Denda** | CRUDS pengembalian, denda keterlambatan otomatis, status pembayaran denda | ✅ |
+| 8 | **Laporan** | Rekap transaksi dan pendapatan per periode | ✅ |
+| 9 | **Profil** | Profil admin, logout, informasi aplikasi | ✅ |
+| 10 | **Penyimpanan Berkas** | Menyimpan dan membaca struk PDF di penyimpanan lokal perangkat | ✅ |
 
 > **Keterangan status:** ✅ selesai · 🔄 sedang dikerjakan · ⏳ belum dimulai
 
@@ -69,8 +69,8 @@ sesuai pedoman Bagian D butir 6.
 | Pengembalian & Denda | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 *(Tanda ✅ menandakan kebutuhan sudah **dispesifikasikan** pada SRS §3.1–3.5, **didokumentasikan**
-pada activity diagram SRS B.5–B.9, dan **dirancang** pada mockup 17 layar. Implementasi kode
-menyusul.)*
+pada activity diagram SRS B.5–B.9, **dirancang** pada mockup 17 layar, dan **diimplementasikan**
+pada aplikasi Android serta REST API.)*
 
 ---
 
@@ -250,24 +250,22 @@ Proyek SewaTenda terdiri atas **dua repositori GitHub terpisah**:
 0209_SewaTenda/
 ├── README.md
 ├── docs/
-│   ├── SRS_SewaTenda_20240140209.pdf    # Software Requirements Specification v1.7 (29 halaman)
+│   ├── SewaTenda_SRS_0209.pdf          # Software Requirements Specification v1.7 (29 halaman)
 │   ├── UI_Preview.png                   # Mockup layar 01–10
 │   └── UI_Preview_CRUDS.png             # Mockup layar 11–17 (form dan dialog)
 │
 └── app/                                 # 📱 Aplikasi Android
     └── src/main/java/com/sewatenda/
-        ├── data/
-        │   ├── remote/                  # ApiService, AuthInterceptor, ApiClient
-        │   ├── repository/              # Implementasi repositori per modul
-        │   ├── model/                   # DTO permintaan dan respons
-        │   └── local/                   # FileStorageHelper (struk PDF)
-        ├── ui/
-        │   ├── navigation/              # NavGraph, Routes
-        │   ├── screens/                 # login, dasbor, kategori, unit, ...
-        │   ├── components/              # AppBar, SearchBar, EmptyState, dll.
-        │   └── theme/                   # Color, Type, Theme (hijau–coklat)
-        ├── viewmodel/                   # ViewModel + UiState per modul
-        └── util/                        # Formatter (Rupiah, tanggal), Session
+        ├── apiservice/                  # Interface Retrofit per modul
+        ├── modeldata/                   # DTO permintaan dan respons
+        ├── repositori/                  # Repository, SesiManager, ContainerApp
+        ├── ui/theme/                    # Color, Type, Theme (hijau–coklat)
+        ├── uicontroller/
+        │   ├── MainActivity.kt
+        │   ├── route/                   # DestinasiNavigasi, PetaNavigasi
+        │   ├── view/                    # Halaman & komponen Jetpack Compose
+        │   └── viewmodel/               # ViewModel per modul
+        └── util/                        # Formatter (Rupiah, tanggal), helper berkas
 ````
 
 ### 🖥️ Repositori API — `0209_API_SewaTenda`
@@ -278,7 +276,8 @@ Proyek SewaTenda terdiri atas **dua repositori GitHub terpisah**:
 ├── koneks.php                           # koneksi mysqli + kunci JWT + tarif denda
 ├── helpers.php                          # CORS, JSON, JWT, prepared statement
 ├── sql/
-│   └── schema.sql                       # 7 tabel + relasi + data awal
+│   ├── schema.sql                       # 7 tabel + relasi + data awal
+│   └── triggers.sql                     # 7 trigger stok otomatis
 └── v1/
     ├── .htaccess                        # rewrite REST /v1
     ├── health.php
@@ -323,7 +322,9 @@ copy-item -Recurse -Force . D:\xampp\htdocs\0209_API_SewaTenda
 # Impor basis data
 & 'D:\xampp\mysql\bin\mysql.exe' -u root -e "CREATE DATABASE IF NOT EXISTS sewatenda;"
 Get-Content sql\schema.sql -Raw |
-  & 'D:\xampp\mysql\bin\mysql.exe' -u root
+  & 'D:\xampp\mysql\bin\mysql.exe' -u root -D sewatenda
+Get-Content sql\triggers.sql -Raw |
+  & 'D:\xampp\mysql\bin\mysql.exe' -u root -D sewatenda
 ```
 
 Nyalakan Apache & MySQL lewat XAMPP Control Panel, lalu uji:
@@ -331,14 +332,18 @@ Nyalakan Apache & MySQL lewat XAMPP Control Panel, lalu uji:
 
 ### 2️⃣ Aplikasi Android
 
-1. Buka folder `app/` di Android Studio
-2. Sesuaikan base URL pada `app/build.gradle.kts`:
-   - Emulator → `http://10.0.2.2/0209_API_SewaTenda/v1/`
-   - Perangkat fisik → `http://<IP-LAN-komputer>/0209_API_SewaTenda/v1/`
+1. Buka folder proyek di Android Studio.
+2. Sesuaikan `BASE_URL` pada
+   `app/src/main/java/com/sewatenda/repositori/ContainerApp.kt`:
+   - Perangkat fisik via kabel USB (`adb reverse`) → `http://127.0.0.1:1913/0209_API_SewaTenda/v1/`
+   - Emulator → `http://10.0.2.2:1913/0209_API_SewaTenda/v1/`
+   - Perangkat fisik via jaringan → `http://<IP-LAN-komputer>:1913/0209_API_SewaTenda/v1/`
 3. Sesuaikan port Apache bila tidak memakai 80 (di mesin ini: `1913`).
-4. Lakukan sinkronisasi Gradle, lalu tekan **Run** ▶️
-4. Login menggunakan akun awal dari `schema.sql`
-   (default: `admin@sewatenda.id` / `admin123`)
+4. Untuk perangkat fisik via USB, hubungkan HP lalu jalankan
+   `adb reverse tcp:1913 tcp:1913` (ulangi setelah kabel dicabut/colok ulang).
+5. Lakukan sinkronisasi Gradle, lalu tekan **Run** ▶️.
+6. Login menggunakan akun awal dari `schema.sql`
+   (default: `admin@sewatenda.id` / `admin123`).
 
 ---
 
@@ -383,15 +388,22 @@ berdasarkan riwayat `git commit` pada
 
 ### 📅 Pertemuan 14 (17 – 23 Des 2026) — `0209_SewaTenda`
 
-⏳ Rencana: 5 modul CRUDS (daftar, form, pencarian, dan hapus) pada aplikasi Android.
+- **Fondasi & navigasi aplikasi** (`e526e31`): tema hijau–coklat, komponen bersama, penanganan inset edge-to-edge, dan peta navigasi seluruh layar.
+- **Autentikasi lengkap** (`6679cad`): splash, login, register, sesi terenkripsi, dan pesan galat dari respons JSON API.
+- **Lima modul CRUDS** (`b50351d`, `84449c2`, `f2de582`, `d631ea7`, `240e2fe`): kategori, unit alat + stok, pelanggan, transaksi, serta pengembalian + denda — daftar, pencarian, form tambah/ubah, detail, dan konfirmasi hapus.
 
-### 📅 Pertemuan 15 (24 – 28 Des 2026) — `0209_SewaTenda`
+### 📅 Pertemuan 15 (24 – 28 Des 2026) — `0209_SewaTenda` + `0209_API_SewaTenda`
 
-⏳ Rencana: penyimpanan berkas struk PDF, validasi form, penanganan kondisi galat dan data kosong.
+- **Dasbor, profil, laporan, dan struk** (`c010140`, `1e961c8`, `ce3421a`, `5b79247`): ringkasan statistik, profil + logout, laporan transaksi/pengembalian dengan filter tanggal, serta unduh dan buka struk PDF.
+- **Trigger stok basis data** (`97d2231`, `67d86e0`): 7 trigger MySQL mengelola stok otomatis saat transaksi dan pengembalian; galat `SQLSTATE 45000` dipetakan menjadi HTTP 409.
+- **Penyempurnaan API** (`0c7dc2e`): format respons `{success, data, meta}`, endpoint dasbor dan laporan, serta status `terlambat` efektif.
+- **Validasi & penanganan galat**: date picker untuk semua field tanggal, format Rupiah, validasi wajib isi/email/password/telepon/stok/harga, serta penanganan data kosong.
 
 ### 📅 Pertemuan 16 (29 Des 2026) — `0209_SewaTenda` + `0209_API_SewaTenda`
 
-⏳ Rencana: pengujian menyeluruh, perbaikan bug, persiapan demo dan presentasi akhir.
+- **Pengujian menyeluruh di perangkat fisik** (`adb reverse tcp:1913 tcp:1913`): login, dasbor, kategori, unit alat, transaksi, pengembalian, laporan, profil, dan struk PDF.
+- **Perbaikan bug**: endpoint ubah stok mengembalikan data unit lengkap, muat ulang detail unit sebagai fallback, dan pesan galat login/register dibaca dari API.
+- **Finalisasi**: APK debug terpasang di HP, build `assembleDebug` sukses, kedua repositori tersinkron ke GitHub, dan SRS v1.7 menjadi dokumen akhir.
 
 > **Keterangan:** ✅ selesai · ⏳ belum dimulai. Hash commit di atas adalah hash asli
 > (7 karakter pertama) dari riwayat masing-masing repositori. Jadwal pertemuan 9 dimulai
@@ -432,14 +444,15 @@ Unit Alat & Stok, Pelanggan, Transaksi Penyewaan, Pengembalian & Denda, Profil,
 - [x] CRUDS Kategori Alat, Unit Alat, Pelanggan
 - [x] CRUDS Transaksi Penyewaan dan Pengembalian/Denda
 - [x] Endpoint dasbor dan laporan
+- [x] Trigger stok otomatis (7 trigger MySQL)
 
 ### 📱 Repositori Mobile — [`0209_SewaTenda`](https://github.com/anzein-zayn/0209_SewaTenda)
 
-- [ ] Kerangka aplikasi: tema, navigasi, Retrofit, AuthInterceptor
-- [ ] Autentikasi JWT dan refresh token
-- [ ] Dasbor dan 5 modul CRUDS
-- [ ] Penyimpanan berkas struk PDF
-- [ ] Pengujian dan demo presentasi
+- [x] Kerangka aplikasi: tema, navigasi, Retrofit, AuthInterceptor
+- [x] Autentikasi JWT dan refresh token
+- [x] Dasbor dan 5 modul CRUDS
+- [x] Penyimpanan berkas struk PDF
+- [x] Pengujian dan demo presentasi
 
 ---
 
